@@ -1131,4 +1131,43 @@
       <div class="breakdown-row">
         <span>Dobras (${qtdDob})</span>
         <strong>${brl(custoDobras)}</strong>
+      </div>
+      <div class="breakdown-row">
+        <span>Mão de obra (${tempoTotalMin.toFixed(1)} min × R$ ${num("valorHora").toFixed(2)}/h)</span>
+        <strong>${brl(custoMaoDeObra)}</strong>
+      </div>
+      <div class="breakdown-row">
+        <span>Embalagem</span>
+        <strong>${brl(custoEmb)}</strong>
+      </div>
+      <div class="breakdown-row">
+        <span>Frete (rateado por peça)</span>
+        <strong>${brl(freteUnit)}</strong>
+      </div>
+      <div class="breakdown-row total">
+        <span>CUSTO UNITÁRIO TOTAL</span>
+        <strong>${brl(custoUnit)}</strong>
+      </div>
+      <div class="breakdown-row total">
+        <span>× Markup ${markup.toFixed(2)} ${markupManual ? "(manual)" : "(auto)"} = PREÇO SUGERIDO</span>
+        <strong style="color:var(--accent);">${brl(precoUnit)}</strong>
+      </div>
+    `;
+  }
+
+  // ============================================================
+  //  Listeners globais
+  // ============================================================
+  document.addEventListener("input",  e => { if (e.target.id !== "markup") calcular(); });
+  document.addEventListener("change", e => { if (e.target.id !== "markup") calcular(); });
+
+  // ============================================================
+  //  Init
+  // ============================================================
+  renderTabela();
+  renderChapas();
+  calcular();
+</script>
+</body>
+</html>
    
