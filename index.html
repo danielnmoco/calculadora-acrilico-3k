@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora 3K Garagem Criativa — Placas de Acrílico</title>
+<style>
+  :root {
+    --bg-darkest:   #0a0612;
+    --bg-dark:      #130820;
+    --bg-medium:    #1c0e2e;
+    --card-bg:      rgba(15, 76, 92, 0.28);
+    --card-bg-alt:  rgba(95, 15, 64, 0.25);
+    --card-border:  rgba(154, 3, 30, 0.35);
+    --card-border-h: rgba(251, 139, 36, 0.5);
+    --accent:       #FB8B24;
+    --accent-dark:  #E36414;
+    --accent-deep:  #9A031E;
+    --teal:         #0F4C5C;
+    --plum:         #5F0F40;
+    --text-1:       #f8fafc;
+    --text-2:       #e2e8f0;
+    --text-3:       #94a3b8;
+    --text-muted:   #64748b;
+    --input-bg:     #08040f;
+    --border:       rgba(154, 3, 30, 0.3);
+    --border-light: rgba(251, 139, 36, 0.2);
+    --green:        #22c55e;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: linear-gradient(135deg, var(--bg-darkest) 0%, var(--bg-dark) 50%, #0a1a22 100%);
+    color: var(--text-2);
+    padding: 24px;
+    min-height: 100vh;
+  }
+
+  .container { max-width: 1280px; margin: 0 auto; }
+
+  /* ===== LOGO HEADER ===== */
+  .logo-header {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin-bottom: 28px;
+    padding: 20px 28px;
+    background: rgba(8, 4, 15, 0.7);
+    border: 1px solid rgba(251, 139, 36, 0.2);
+    border-radius: 16px;
+    backdrop-filter: blur(12px);
+  }
+  .brand-logo {
+    width: 420px;
+    height: 88px;
+    flex-shrink: 0;
+  }
+  .logo-divider {
+    width: 1px;
+    height: 60px;
+    background: linear-gradient(180deg, transparent, var(--accent), transparent);
+    margin: 0 24px;
+    flex-shrink: 0;
+  }
+  .logo-tagline {
+    font-size: 12px;
+    color: var(--text-3);
+    letter-spacing: 0.5px;
+    line-height: 1.6;
+  }
+  .logo-tagline strong {
+    display: block;
+    font-size: 14px;
+    color: var(--accent);
+    margin-bottom: 4px;
+    font-weight: 600;
+  }
+
+  /* ===== SECTION TITLE ===== */
+  .page-title {
+    font-size: 15px;
+    color: var(--text-3);
+    margin-bottom: 20px;
+    padding-left: 4px;
+    letter-spacing: 0.3px;
+  }
+  .page-title span {
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  /* ===== GRID ===== */
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  @media (max-width: 980px) { .grid { grid-template-columns: 1fr; } }
+
+  /* ===== CARDS ===== */
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    padding: 20px;
+    backdrop-filter: blur(8px);
+    transition: border-color 0.2s;
+  }
+  .card:hover { border-color: rgba(251, 139, 36, 0.3); }
+
+  .card h2 {
+    font-size: 15px;
+    color: var(--text-1);
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card h2 .badge {
+    background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+    color: white;
+    font-size: 11px;
+    padding: 2px 9px;
+    border-radius: 10px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+  }
+  .badge-green {
+    background: linear-gradient(135deg, #16a34a, #15803d) !important;
+  }
+
+  /* ===== FIELDS ===== */
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-bottom: 12px;
+  }
+  .row   { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+
+  label {
+    font-size: 12px;
+    color: var(--text-3);
+    font-weight: 500;
+  }
+
+  input[type="number"],
+  input[type="text"],
+  select {
+    background: var(--input-bg);
+    border: 1px solid var(--border);
+    color: var(--text-1);
+    padding: 8px 10px;
+    border-radius: 7px;
+    font-size: 14px;
+    width: 100%;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  input:focus, select:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(251, 139, 36, 0.12);
+  }
+
+  /* ===== TABLE ===== */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin-bottom: 12px;
+  }
+  th {
+    background: rgba(15, 76, 92, 0.4);
+    color: var(--text-3);
+    padding: 8px 6px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid var(--border);
+  }
+  td {
+    padding: 4px;
+    border-bottom: 1px solid rgba(15, 76, 92, 0.2);
+  }
+  td input { padding: 6px 8px; font-size: 13px; }
+
+  /* ===== BUTTONS ===== */
+  .btn {
+    background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+    color: white;
+    border: none;
+    padding: 9px 16px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.1s, box-shadow 0.1s;
+    letter-spacing: 0.3px;
+  }
+  .btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(251, 139, 36, 0.35);
+  }
+  .btn-small {
+    background: rgba(15, 76, 92, 0.5);
+    border: 1px solid rgba(15, 76, 92, 0.5);
+    color: var(--text-2);
+    padding: 4px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 12px;
+    transition: background 0.15s;
+  }
+  .btn-small:hover { background: rgba(15, 76, 92, 0.8); }
+  .btn-danger {
+    background: rgba(154, 3, 30, 0.5) !important;
+    border-color: rgba(154, 3, 30, 0.5) !important;
+  }
+  .btn-danger:hover { background: rgba(154, 3, 30, 0.8) !important; }
+  .btn-auto {
+    background: rgba(251, 139, 36, 0.15);
+    border: 1px solid rgba(251, 139, 36, 0.3);
+    color: var(--accent);
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+  .btn-auto:hover {
+    background: rgba(251, 139, 36, 0.25);
+    border-color: var(--accent);
+  }
+  .btn-auto.manual-mode {
+    background: rgba(154, 3, 30, 0.2);
+    border-color: rgba(154, 3, 30, 0.5);
+    color: #f87171;
+  }
+
+  /* ===== RESULT CARD ===== */
+  .result-card {
+    grid-column: 1 / -1;
+    background: linear-gradient(135deg,
+      rgba(95, 15, 64, 0.2),
+      rgba(15, 76, 92, 0.2)
+    );
+    border: 1px solid rgba(251, 139, 36, 0.3);
+  }
+  .result-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px;
+    margin-top: 12px;
+  }
+  .result-item {
+    background: rgba(8, 4, 15, 0.5);
+    padding: 14px;
+    border-radius: 10px;
+    border-left: 3px solid var(--teal);
+  }
+  .result-item.highlight-item { border-left-color: var(--accent); }
+  .result-label {
+    font-size: 11px;
+    color: var(--text-3);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+  .result-value {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-1);
+  }
+  .result-value.highlight {
+    color: var(--accent);
+    font-size: 28px;
+  }
+
+  /* ===== BREAKDOWN ===== */
+  .breakdown {
+    margin-top: 16px;
+    padding: 14px;
+    background: rgba(8, 4, 15, 0.4);
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+  .breakdown-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    border-bottom: 1px dashed rgba(15, 76, 92, 0.3);
+    font-size: 13px;
+  }
+  .breakdown-row:last-child { border-bottom: none; }
+  .breakdown-row strong { color: var(--text-1); }
+  .breakdown-row span   { color: var(--text-3); }
+  .breakdown-row.total {
+    border-top: 2px solid var(--accent-dark);
+    border-bottom: none;
+    padding-top: 10px;
+    margin-top: 6px;
+    font-size: 15px;
+  }
+
+  /* ===== MISC ===== */
+  .help {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 1px;
+  }
+  .section-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+    margin: 14px 0 8px 0;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+  }
+  .checkbox-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  input[type="checkbox"] {
+    width: 15px;
+    height: 15px;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+
+  /* ===== CHAPA CARD ===== */
+  .chapa-card {
+    background: rgba(8, 4, 15, 0.45);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--teal);
+    border-radius: 9px;
+    padding: 14px;
+    margin-bottom: 12px;
+    position: relative;
+  }
+  .chapa-card h3 {
+    font-size: 12px;
+    color: var(--accent);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .chapa-card .row-4 {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 10px;
+  }
+  @media (max-width: 780px) {
+    .chapa-card .row-4 { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* ===== AREA CALC ROW ===== */
+  .area-calc-row {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr auto 1fr;
+    gap: 6px;
+    align-items: center;
+  }
+  .area-calc-sep {
+    color: var(--text-3);
+    font-size: 15px;
+    font-weight: 600;
+    text-align: center;
+    padding: 0 2px;
+  }
+  .area-calc-result {
+    background: rgba(15, 76, 92, 0.25);
+    border: 1px solid rgba(251, 139, 36, 0.25);
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 13px;
+    padding: 8px 10px;
+    border-radius: 7px;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  /* ===== UV EXTRA CARD ===== */
+  .uv-extra-card {
+    background: rgba(95, 15, 64, 0.18);
+    border: 1px solid rgba(154, 3, 30, 0.35);
+    border-left: 3px solid var(--accent-deep);
+    border-radius: 9px;
+    padding: 16px;
+    margin-top: 16px;
+  }
+  .uv-extra-card .uv-extra-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: #f87171;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .badge-extra {
+    background: rgba(154, 3, 30, 0.5);
+    color: #fca5a5;
+    font-size: 10px;
+    padding: 2px 7px;
+    border-radius: 8px;
+    font-weight: 700;
+  }
+
+  /* ===== MARKUP BADGE ===== */
+  .markup-auto-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    background: rgba(251, 139, 36, 0.12);
+    border: 1px solid rgba(251, 139, 36, 0.25);
+    color: var(--accent);
+    padding: 2px 8px;
+    border-radius: 8px;
+    font-weight: 600;
+    margin-left: 8px;
+    vertical-align: middle;
+  }
+  .markup-auto-badge.manual {
+    background: rgba(154, 3, 30, 0.15);
+    border-color: rgba(154, 3, 30, 0.35);
+    color: #f87171;
+  }
+  .markup-row {
+    display: flex;
+    gap: 8px;
+    align-items: stretch;
+  }
+  .markup-row input { flex: 1; }
+
+  /* ===== FOOTER ===== */
+  .footer-note {
+    margin-top: 20px;
+    padding: 14px 18px;
+    background: rgba(8, 4, 15, 0.5);
+    border-radius: 10px;
+    font-size: 12px;
+    color: var(--text-3);
+    border-left: 3px solid var(--accent-dark);
+    line-height: 1.6;
+  }
+  .footer-note strong { color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- ===== LOGO ===== -->
+  <div class="logo-header">
+    <svg class="brand-logo" viewBox="0 0 460 88" xmlns="http://www.w3.org/2000/svg">
+      <!-- Lightbulb icon -->
+      <g transform="translate(4, 2)">
+        <!-- Outer glow -->
+        <ellipse cx="42" cy="34" rx="30" ry="30" fill="rgba(251,139,36,0.06)"/>
+        <!-- Bulb body path -->
+        <path d="M42 8 C26 8 13 21 13 37 C13 48 19 57 28 63 L28 71 L56 71 L56 63 C65 57 71 48 71 37 C71 21 58 8 42 8 Z"
+              fill="rgba(15,76,92,0.3)" stroke="#0F4C5C" stroke-width="2.5" stroke-linejoin="round"/>
+        <!-- Inner filament coil -->
+        <path d="M33 63 C33 57 37 53 42 53 C47 53 51 57 51 63" fill="none" stroke="#0F4C5C" stroke-width="2" stroke-linecap="round"/>
+        <!-- Base segments -->
+        <rect x="28" y="71" width="28" height="5" rx="1.5" fill="#0F4C5C"/>
+        <rect x="30" y="76" width="24" height="4" rx="1.5" fill="#0F4C5C"/>
+        <rect x="32" y="80" width="20" height="4" rx="1.5" fill="#0F4C5C"/>
+        <!-- 3K script text -->
+        <text x="42" y="50" text-anchor="middle"
+              font-family="Georgia, 'Times New Roman', serif"
+              font-style="italic" font-weight="bold"
+              font-size="30" fill="#FB8B24">3K</text>
+        <!-- Shine glint -->
+        <path d="M21 22 Q26 15 33 13" stroke="#FB8B24" stroke-width="2.5"
+              stroke-linecap="round" fill="none" opacity="0.55"/>
+      </g>
+      <!-- Vertical separator -->
+      <line x1="98" y1="10" x2="98" y2="78" stroke="url(#sepGrad)" stroke-width="1.5"/>
+      <defs>
+        <linearGradient id="sepGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="transparent"/>
+          <stop offset="50%" stop-color="#FB8B24" stop-opacity="0.7"/>
+          <stop offset="100%" stop-color="transparent"/>
+        </linearGradient>
+      </defs>
+      <!-- GARAGEM -->
+      <text x="112" y="48"
+            font-family="'Arial Black', Impact, sans-serif"
+            font-weight="900" font-size="40" fill="#FB8B24" letter-spacing="3">GARAGEM</text>
+      <!-- CRIATIVA -->
+      <text x="115" y="80"
+            font-family="'Arial Black', Impact, sans-serif"
+            font-weight="900" font-size="34" fill="#0F4C5C" letter-spacing="9">CRIATIVA</text>
+    </svg>
+
+    <div class="logo-divider"></div>
+    <div class="logo-tagline">
+      <strong>Calculadora de Custo &amp; Preço</strong>
+      Placas de Acrílico · Corte a Laser<br>
+      Impressão UV · Colagens · Dobras
+    </div>
+  </div>
+
+  <p class="page-title">Preencha os campos abaixo para calcular o custo e preço de venda das suas peças. <span>Todos os cálculos são feitos em tempo real.</span></p>
+
+  <div class="grid">
+
+    <!-- 1. TABELA DE ACRÍLICOS -->
+    <div class="card" style="grid-column: 1 / -1;">
+      <h2><span class="badge">1</span> Tabela de Acrílicos <span style="font-size:12px;font-weight:normal;color:var(--text-3);margin-left:4px;">(edite livremente)</span></h2>
+      <table id="tabelaAcrilico">
+        <thead>
+          <tr>
+            <th>Descrição</th>
+            <th>Espessura (mm)</th>
+            <th>Cor / Tipo</th>
+            <th>Preço por m² (R$)</th>
+            <th>Perda/Sobra (%)</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <button class="btn-small" onclick="addAcrilico()">+ Adicionar tipo de acrílico</button>
+    </div>
+
+    <!-- 2. PEÇA -->
+    <div class="card" style="grid-column: 1 / -1;">
+      <h2><span class="badge">2</span> Especificações da Peça <span style="font-size:12px;font-weight:normal;color:var(--text-3);margin-left:4px;">(adicione cada chapa que compõe a peça final)</span></h2>
+      <div class="row">
+        <div class="field">
+          <label>Quantidade de peças no pedido</label>
+          <input type="number" id="quantidade" value="1" step="1" min="1">
+          <span class="help">Quantas peças finais (cada uma com todas as chapas abaixo)</span>
+        </div>
+        <div class="field" style="align-self:end;">
+          <button class="btn" onclick="addChapa()">+ Adicionar chapa</button>
+        </div>
+      </div>
+      <div id="chapasContainer" style="margin-top:14px;"></div>
+    </div>
+
+    <!-- 3. CORTE A LASER -->
+    <div class="card">
+      <h2><span class="badge">3</span> Corte a Laser</h2>
+      <div class="row">
+        <div class="field">
+          <label>Preço por metro linear (R$/m)</label>
+          <input type="number" id="precoCorteMetro" value="0.0" step="0.10" min="0">
+        </div>
+        <div class="field">
+          <label>Tempo médio por metro (min/m)</label>
+          <input type="number" id="tempoCorteMetro" value="0.0" step="0.1" min="0">
+        </div>
+      </div>
+      <div class="field">
+        <label>Taxa fixa de setup do corte (R$)</label>
+        <input type="number" id="setupCorte" value="0.00" step="0.50" min="0">
+        <span class="help">Cobrança mínima por ordem de serviço</span>
+      </div>
+    </div>
+
+    <!-- 4. IMPRESSÃO UV -->
+    <div class="card">
+      <h2><span class="badge">4</span> Impressão UV</h2>
+
+      <!-- UV Principal -->
+      <div class="checkbox-group">
+        <input type="checkbox" id="usaImpressao" checked>
+        <label for="usaImpressao" style="cursor:pointer;">Esta peça leva impressão UV</label>
+      </div>
+      <div id="uvPrincipalFields">
+        <div class="row">
+          <div class="field">
+            <label>Preço por m² impresso (R$/m²)</label>
+            <input type="number" id="precoImpressaoM2" value="45" step="0.50" min="0">
+          </div>
+          <div class="field">
+            <label>Área impressa — Largura × Altura (cm)</label>
+            <div class="area-calc-row">
+              <input type="number" id="uvLargura" placeholder="Largura" step="0.1" min="0" value="0">
+              <span class="area-calc-sep">×</span>
+              <input type="number" id="uvAltura" placeholder="Altura" step="0.1" min="0" value="0">
+              <span class="area-calc-sep">=</span>
+              <div class="area-calc-result" id="uvAreaResult">0 cm²</div>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label>Tempo de impressão (min/peça)</label>
+            <input type="number" id="tempoImpressao" value="0" step="0.5" min="0">
+          </div>
+          <div class="field">
+            <label>Custo de tinta/verniz extra (R$/peça)</label>
+            <input type="number" id="custoTintaExtra" value="0" step="0.10" min="0">
+          </div>
+        </div>
+      </div>
+
+      <!-- UV Extra (atributo adicional) -->
+      <div class="uv-extra-card">
+        <div class="uv-extra-title">
+          <span>⊕</span> Impressão UV Extra
+          <span class="badge-extra">OPCIONAL</span>
+        </div>
+        <div class="checkbox-group">
+          <input type="checkbox" id="usaImpressaoExtra">
+          <label for="usaImpressaoExtra" style="cursor:pointer;">Usar impressão UV extra nesta peça</label>
+        </div>
+        <div id="uvExtraFields" style="display:none;">
+          <div class="row">
+            <div class="field">
+              <label>Preço por m² — UV Extra (R$/m²)</label>
+              <input type="number" id="precoImpressaoExtraM2" value="45" step="0.50" min="0">
+            </div>
+            <div class="field">
+              <label>Área impressa UV Extra — Largura × Altura (cm)</label>
+              <div class="area-calc-row">
+                <input type="number" id="uvExtraLargura" placeholder="Largura" step="0.1" min="0" value="0">
+                <span class="area-calc-sep">×</span>
+                <input type="number" id="uvExtraAltura" placeholder="Altura" step="0.1" min="0" value="0">
+                <span class="area-calc-sep">=</span>
+                <div class="area-calc-result" id="uvExtraAreaResult">0 cm²</div>
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label>Tempo impressão extra (min/peça)</label>
+              <input type="number" id="tempoImpressaoExtra" value="0" step="0.5" min="0">
+            </div>
+            <div class="field">
+              <label>Custo tinta/verniz extra UV Extra (R$/peça)</label>
+              <input type="number" id="custoTintaExtraExtra" value="0" step="0.10" min="0">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. COLAGENS -->
+    <div class="card">
+      <h2><span class="badge">5</span> Colagens</h2>
+      <div class="row">
+        <div class="field">
+          <label>Quantidade de pontos de cola por peça</label>
+          <input type="number" id="qtdColagens" value="0" step="1" min="0">
+        </div>
+        <div class="field">
+          <label>Custo de cola por ponto (R$)</label>
+          <input type="number" id="custoColaPonto" value="0.00" step="0.05" min="0">
+        </div>
+      </div>
+      <div class="field">
+        <label>Tempo médio por colagem (min)</label>
+        <input type="number" id="tempoColagem" value="0.0" step="0.1" min="0">
+      </div>
+    </div>
+
+    <!-- 6. DOBRAS -->
+    <div class="card">
+      <h2><span class="badge">6</span> Dobras</h2>
+      <div class="row">
+        <div class="field">
+          <label>Quantidade de dobras por peça</label>
+          <input type="number" id="qtdDobras" value="0" step="1" min="0">
+        </div>
+        <div class="field">
+          <label>Custo extra por dobra (R$)</label>
+          <input type="number" id="custoDobra" value="0.0" step="0.10" min="0">
+          <span class="help">Energia/insumo da máquina de dobra</span>
+        </div>
+      </div>
+      <div class="field">
+        <label>Tempo médio por dobra (min)</label>
+        <input type="number" id="tempoDobra" value="0.0" step="0.1" min="0">
+      </div>
+    </div>
+
+    <!-- 7. MÃO DE OBRA -->
+    <div class="card">
+      <h2><span class="badge">7</span> Mão de Obra</h2>
+      <div class="field">
+        <label>Valor hora do operador (R$/hora)</label>
+        <input type="number" id="valorHora" value="25.00" step="1" min="0">
+        <span class="help">Salário ÷ horas mensais + encargos</span>
+      </div>
+      <div class="field">
+        <label>Tempo de manuseio/acabamento extra (min/peça)</label>
+        <input type="number" id="tempoAcabamento" value="0" step="0.5" min="0">
+        <span class="help">Limpeza, remoção de filme, inspeção</span>
+      </div>
+    </div>
+
+    <!-- 8. EMBALAGEM & FRETE -->
+    <div class="card">
+      <h2><span class="badge">8</span> Embalagem &amp; Frete</h2>
+      <div class="row">
+        <div class="field">
+          <label>Custo de embalagem (R$/peça)</label>
+          <input type="number" id="custoEmbalagem" value="2.00" step="0.50" min="0">
+        </div>
+        <div class="field">
+          <label>Acessórios da embalagem (R$)</label>
+          <input type="number" id="freteTotal" value="0" step="1" min="0">
+          <span class="help">Será diluído pela quantidade</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 9. MARKUP -->
+    <div class="card" style="grid-column: 1 / -1;">
+      <h2>
+        <span class="badge">9</span> Markup / Multiplicador
+        <span id="markupAutoBadge" class="markup-auto-badge">⚡ auto: 7x</span>
+      </h2>
+      <div class="row-3">
+        <div class="field">
+          <label>Markup (multiplicador sobre o custo)</label>
+          <div class="markup-row">
+            <input type="number" id="markup" value="7.0" step="0.1" min="1">
+            <button class="btn-auto" id="btnMarkupAuto" onclick="resetMarkupAuto()" title="Voltar ao markup automático">↻ Auto</button>
+          </div>
+          <span class="help" id="markupHelp">Calculado automaticamente por faixa de custo · clique em Auto para resetar</span>
+        </div>
+        <div class="field">
+          <label>Desconto comercial máximo (%)</label>
+          <input type="number" id="descontoMax" value="10" step="1" min="0" max="50">
+          <span class="help">Preço mínimo que aceita vender</span>
+        </div>
+        <div class="field">
+          <label>Arredondar para múltiplo de (R$)</label>
+          <input type="number" id="arredondar" value="1" step="0.50" min="0">
+        </div>
+      </div>
+      <div style="font-size:12px; color:var(--text-muted); margin-top:4px; padding: 8px 12px; background:rgba(15,76,92,0.15); border-radius:6px;">
+        <strong style="color:var(--accent);">Tabela de markup automático:</strong>
+        &nbsp;R$ 0–10 → <strong style="color:var(--text-2);">7×</strong> &nbsp;|&nbsp;
+        R$ 10–25 → <strong style="color:var(--text-2);">6×</strong> &nbsp;|&nbsp;
+        R$ 25–100 → <strong style="color:var(--text-2);">5×</strong> &nbsp;|&nbsp;
+        R$ 100–300 → <strong style="color:var(--text-2);">4×</strong> &nbsp;|&nbsp;
+        R$ &gt;300 → <strong style="color:var(--text-2);">3×</strong>
+      </div>
+    </div>
+
+    <!-- RESULTADO -->
+    <div class="card result-card">
+      <h2><span class="badge badge-green">✓</span> Resultado</h2>
+
+      <div class="result-grid">
+        <div class="result-item">
+          <div class="result-label">Custo unitário</div>
+          <div class="result-value" id="rCustoUnit">R$ 0,00</div>
+        </div>
+        <div class="result-item highlight-item">
+          <div class="result-label">Preço sugerido (unit.)</div>
+          <div class="result-value highlight" id="rPrecoUnit">R$ 0,00</div>
+        </div>
+        <div class="result-item">
+          <div class="result-label">Preço com desconto máx.</div>
+          <div class="result-value" id="rPrecoDesc">R$ 0,00</div>
+        </div>
+        <div class="result-item">
+          <div class="result-label">Custo total do pedido</div>
+          <div class="result-value" id="rCustoTotal">R$ 0,00</div>
+        </div>
+        <div class="result-item highlight-item">
+          <div class="result-label">Preço total do pedido</div>
+          <div class="result-value highlight" id="rPrecoTotal">R$ 0,00</div>
+        </div>
+        <div class="result-item">
+          <div class="result-label">Lucro bruto estimado</div>
+          <div class="result-value" id="rLucro" style="color:var(--green);">R$ 0,00</div>
+        </div>
+      </div>
+
+      <div class="section-title">Detalhamento do custo unitário</div>
+      <div class="breakdown" id="breakdown"></div>
+    </div>
+
+  </div>
+
+  <div class="footer-note">
+    <strong>Dica:</strong> esta calculadora calcula o markup automaticamente com base no custo unitário final. Para precificar com impostos embutidos, divida o preço por (1 − %impostos/100). A seção <em>Impressão UV Extra</em> é opcional e usa área direta em cm².
+  </div>
+</div>
+
+<script>
+  // ============================================================
+  //  Tabela de acrílicos
+  // ============================================================
+  const acrilicosPadrao = [
+    { desc: "Acrílico cristal 2mm",    esp: 2, cor: "Transparente",       preco: 105, perda: 15 },
+    { desc: "Acrílico cristal 3mm",    esp: 3, cor: "Transparente",       preco: 150, perda: 15 },
+    { desc: "Acrílico cristal 5mm",    esp: 5, cor: "Transparente",       preco: 220, perda: 15 },
+    { desc: "Acrílico colorido 2mm",   esp: 2, cor: "Colorido Retroverso",preco: 150, perda: 20 },
+    { desc: "Acrílico colorido 3mm",   esp: 3, cor: "Colorido Retroverso",preco: 195, perda: 20 },
+    { desc: "Acrílico espelhado 2mm",  esp: 2, cor: "Espelhados",         preco: 160, perda: 15 },
+    { desc: "MDF Cru",                 esp: 3, cor: "Cru",                preco: 10,  perda: 15 }
+  ];
+
+  let acrilicos = JSON.parse(JSON.stringify(acrilicosPadrao));
+
+  function renderTabela() {
+    const tbody = document.querySelector("#tabelaAcrilico tbody");
+    tbody.innerHTML = "";
+    acrilicos.forEach((a, i) => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td><input type="text"   value="${a.desc}"  onchange="atualizar(${i},'desc',this.value)"></td>
+        <td><input type="number" step="0.5" value="${a.esp}"   onchange="atualizar(${i},'esp',this.value)"></td>
+        <td><input type="text"   value="${a.cor}"   onchange="atualizar(${i},'cor',this.value)"></td>
+        <td><input type="number" step="1"   value="${a.preco}" onchange="atualizar(${i},'preco',this.value)"></td>
+        <td><input type="number" step="1"   value="${a.perda}" onchange="atualizar(${i},'perda',this.value)"></td>
+        <td><button class="btn-small btn-danger" onclick="removerAcrilico(${i})">×</button></td>
+      `;
+      tbody.appendChild(tr);
+    });
+    renderSelect();
+  }
+
+  function renderSelect() {
+    document.querySelectorAll("select.acrilicoSelect").forEach(sel => {
+      const atual = sel.value;
+      sel.innerHTML = "";
+      acrilicos.forEach((a, i) => {
+        const opt = document.createElement("option");
+        opt.value = i;
+        opt.textContent = `${a.desc} — R$ ${a.preco}/m²`;
+        sel.appendChild(opt);
+      });
+      if (atual && acrilicos[atual]) sel.value = atual;
+    });
+    calcular();
+  }
+
+  function atualizar(i, campo, valor) {
+    if (["esp","preco","perda"].includes(campo)) valor = parseFloat(valor) || 0;
+    acrilicos[i][campo] = valor;
+    renderSelect();
+  }
+
+  // ============================================================
+  //  Chapas da peça
+  // ============================================================
+  const MAX_CHAPAS = 6;
+  let chapas = [{ acrilicoIdx: 1, largura: 30, altura: 20, perimExtra: 0 }];
+
+  function renderChapas() {
+    const container = document.getElementById("chapasContainer");
+    container.innerHTML = "";
+    chapas.forEach((c, i) => {
+      const div = document.createElement("div");
+      div.className = "chapa-card";
+      div.innerHTML = `
+        <h3>
+          <span>Chapa ${i + 1}</span>
+          ${chapas.length > 1 ? `<button class="btn-small btn-danger" onclick="removerChapa(${i})">Remover</button>` : ""}
+        </h3>
+        <div class="row-4">
+          <div class="field">
+            <label>Acrílico utilizado</label>
+            <select class="acrilicoSelect" onchange="setChapa(${i},'acrilicoIdx',this.value)"></select>
+          </div>
+          <div class="field">
+            <label>Largura (cm)</label>
+            <input type="number" step="0.1" min="0" value="${c.largura}"
+              onchange="setChapa(${i},'largura',this.value)"
+              oninput="setChapa(${i},'largura',this.value)">
+          </div>
+          <div class="field">
+            <label>Altura (cm)</label>
+            <input type="number" step="0.1" min="0" value="${c.altura}"
+              onchange="setChapa(${i},'altura',this.value)"
+              oninput="setChapa(${i},'altura',this.value)">
+          </div>
+          <div class="field">
+            <label>Perímetro extra (cm)</label>
+            <input type="number" step="1" min="0" value="${c.perimExtra}"
+              onchange="setChapa(${i},'perimExtra',this.value)"
+              oninput="setChapa(${i},'perimExtra',this.value)">
+          </div>
+        </div>
+      `;
+      container.appendChild(div);
+    });
+    renderSelect();
+    document.querySelectorAll("select.acrilicoSelect").forEach((sel, i) => {
+      if (chapas[i]) sel.value = chapas[i].acrilicoIdx;
+    });
+    calcular();
+  }
+
+  function setChapa(i, campo, valor) {
+    chapas[i][campo] = campo === "acrilicoIdx" ? (parseInt(valor) || 0) : (parseFloat(valor) || 0);
+    calcular();
+  }
+
+  function addChapa() {
+    if (chapas.length >= MAX_CHAPAS) { alert(`Limite de ${MAX_CHAPAS} chapas atingido.`); return; }
+    chapas.push({ acrilicoIdx: 1, largura: 20, altura: 15, perimExtra: 0 });
+    renderChapas();
+  }
+
+  function removerChapa(i) {
+    if (chapas.length <= 1) return;
+    chapas.splice(i, 1);
+    renderChapas();
+  }
+
+  function addAcrilico() {
+    acrilicos.push({ desc: "Novo acrílico", esp: 3, cor: "Transparente", preco: 250, perda: 10 });
+    renderTabela();
+  }
+
+  function removerAcrilico(i) {
+    if (acrilicos.length <= 1) return alert("Mantenha pelo menos um tipo de acrílico.");
+    acrilicos.splice(i, 1);
+    renderTabela();
+  }
+
+  // ============================================================
+  //  UV Extra — mostrar/ocultar campos
+  // ============================================================
+  document.getElementById("usaImpressaoExtra").addEventListener("change", function () {
+    document.getElementById("uvExtraFields").style.display = this.checked ? "block" : "none";
+    calcular();
+  });
+
+  // ============================================================
+  //  Markup automático
+  // ============================================================
+  let markupManual = false;
+
+  function getAutoMarkup(custo) {
+    if (custo <=  10) return 7;
+    if (custo <=  25) return 6;
+    if (custo <= 100) return 5;
+    if (custo <= 300) return 4;
+    return 3;
+  }
+
+  function resetMarkupAuto() {
+    markupManual = false;
+    const btn = document.getElementById("btnMarkupAuto");
+    btn.classList.remove("manual-mode");
+    btn.textContent = "↻ Auto";
+    document.getElementById("markupAutoBadge").classList.remove("manual");
+    calcular();
+  }
+
+  document.getElementById("markup").addEventListener("input", function () {
+    markupManual = true;
+    const btn = document.getElementById("btnMarkupAuto");
+    btn.classList.add("manual-mode");
+    btn.textContent = "↻ Auto";
+    document.getElementById("markupAutoBadge").classList.add("manual");
+    calcular();
+  });
+
+  // ============================================================
+  //  Helpers
+  // ============================================================
+  function num(id) { return parseFloat(document.getElementById(id).value) || 0; }
+  function brl(v)  { return "R$ " + v.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+
+  // ============================================================
+  //  Cálculo principal
+  // ============================================================
+  function calcular() {
+    const qtd = Math.max(1, num("quantidade"));
+
+    let custoMP = 0, custoCorteSemSetup = 0, tempoCorteMin = 0;
+    let perimetroTotal_m = 0, areaTotalImpressao_cm2 = 0;
+    const detalhesChapas = [];
+
+    const precoCorteMetro  = num("precoCorteMetro");
+    const setupCorte       = num("setupCorte");
+    const tempoCortePorM   = num("tempoCorteMetro");
+
+    chapas.forEach((c, idx) => {
+      const acr           = acrilicos[c.acrilicoIdx] || acrilicos[0];
+      const areaM2        = (c.largura * c.altura) / 10000;
+      const areaComPerda  = areaM2 * (1 + acr.perda / 100);
+      const custoChapa    = areaComPerda * acr.preco;
+      const perim_cm      = 2 * (c.largura + c.altura) + c.perimExtra;
+      const perim_m       = perim_cm / 100;
+      const custoCorteChapa = perim_m * precoCorteMetro;
+
+      custoMP              += custoChapa;
+      custoCorteSemSetup   += custoCorteChapa;
+      tempoCorteMin        += perim_m * tempoCortePorM;
+      perimetroTotal_m     += perim_m;
+      areaTotalImpressao_cm2 += c.largura * c.altura;
+
+      detalhesChapas.push({
+        n: idx + 1, acr: acr.desc,
+        dim: `${c.largura}×${c.altura}cm`,
+        area: areaComPerda, custoMat: custoChapa,
+        perim: perim_m, custoCorte: custoCorteChapa
+      });
+    });
+
+    const custoCorte = custoCorteSemSetup + (setupCorte / qtd);
+
+    // --- Impressão UV principal ---
+    const usaImp = document.getElementById("usaImpressao").checked;
+    let custoImpressao = 0, tempoImpMin = 0;
+    if (usaImp) {
+      const areaImp_cm2 = num("uvLargura") * num("uvAltura");
+      document.getElementById("uvAreaResult").textContent = areaImp_cm2.toFixed(2) + " cm²";
+      custoImpressao    = areaImp_cm2 * (num("precoImpressaoM2") / 10000) + num("custoTintaExtra");
+      tempoImpMin       = num("tempoImpressao");
+    }
+
+    // --- Impressão UV Extra ---
+    const usaImpExtra = document.getElementById("usaImpressaoExtra").checked;
+    let custoImpressaoExtra = 0, tempoImpExtraMin = 0;
+    if (usaImpExtra) {
+      const areaExtra_cm2  = num("uvExtraLargura") * num("uvExtraAltura");
+      document.getElementById("uvExtraAreaResult").textContent = areaExtra_cm2.toFixed(2) + " cm²";
+      custoImpressaoExtra  = areaExtra_cm2 * (num("precoImpressaoExtraM2") / 10000) + num("custoTintaExtraExtra");
+      tempoImpExtraMin     = num("tempoImpressaoExtra");
+    }
+
+    // --- Colagens ---
+    const qtdCol       = num("qtdColagens");
+    const custoColagem = qtdCol * num("custoColaPonto");
+    const tempoColMin  = qtdCol * num("tempoColagem");
+
+    // --- Dobras ---
+    const qtdDob       = num("qtdDobras");
+    const custoDobras  = qtdDob * num("custoDobra");
+    const tempoDobMin  = qtdDob * num("tempoDobra");
+
+    // --- Mão de obra ---
+    const tempoTotalMin  = tempoCorteMin + tempoImpMin + tempoImpExtraMin
+                         + tempoColMin + tempoDobMin + num("tempoAcabamento");
+    const custoMaoDeObra = (tempoTotalMin / 60) * num("valorHora");
+
+    // --- Embalagem ---
+    const custoEmb  = num("custoEmbalagem");
+    const freteUnit = num("freteTotal") / qtd;
+
+    // --- Custo unitário ---
+    const custoUnit = custoMP + custoCorte + custoImpressao + custoImpressaoExtra
+                    + custoColagem + custoDobras + custoMaoDeObra + custoEmb + freteUnit;
+
+    // --- Markup automático ---
+    const autoMkp = getAutoMarkup(custoUnit);
+    const badge   = document.getElementById("markupAutoBadge");
+    badge.textContent = `⚡ auto: ${autoMkp}×`;
+
+    if (!markupManual) {
+      document.getElementById("markup").value = autoMkp;
+      badge.classList.remove("manual");
+    } else {
+      badge.textContent = `✎ manual`;
+    }
+
+    const markup = Math.max(1, num("markup"));
+
+    // --- Preço ---
+    let precoUnit = custoUnit * markup;
+    const arred = num("arredondar");
+    if (arred > 0) precoUnit = Math.ceil(precoUnit / arred) * arred;
+
+    const descMax    = num("descontoMax") / 100;
+    const precoDesc  = precoUnit * (1 - descMax);
+    const custoTotal = custoUnit * qtd;
+    const precoTotal = precoUnit * qtd;
+    const lucro      = precoTotal - custoTotal;
+
+    // --- Render resultados ---
+    document.getElementById("rCustoUnit").textContent  = brl(custoUnit);
+    document.getElementById("rPrecoUnit").textContent  = brl(precoUnit);
+    document.getElementById("rPrecoDesc").textContent  = brl(precoDesc);
+    document.getElementById("rCustoTotal").textContent = brl(custoTotal);
+    document.getElementById("rPrecoTotal").textContent = brl(precoTotal);
+    document.getElementById("rLucro").textContent      = brl(lucro);
+
+    // --- Breakdown ---
+    const b = document.getElementById("breakdown");
+    const chapasHtml = detalhesChapas.map(d => `
+      <div class="breakdown-row" style="padding-left:12px;font-size:12px;color:var(--text-muted);">
+        <span>↳ Chapa ${d.n}: ${d.acr} (${d.dim}) — ${d.area.toFixed(4)} m² · corte ${d.perim.toFixed(2)} m</span>
+        <strong style="color:var(--text-3);">${brl(d.custoMat + d.custoCorte)}</strong>
+      </div>
+    `).join("");
+
+    b.innerHTML = `
+      <div class="breakdown-row">
+        <span><strong>Matéria-prima (${chapas.length} chapa${chapas.length>1?"s":""})</strong></span>
+        <strong>${brl(custoMP)}</strong>
+      </div>
+      ${chapasHtml}
+      <div class="breakdown-row">
+        <span>Corte a laser (${perimetroTotal_m.toFixed(2)} m + setup rateado)</span>
+        <strong>${brl(custoCorte)}</strong>
+      </div>
+      <div class="breakdown-row">
+        <span>Impressão UV ${usaImp ? `(${(num("uvLargura")*num("uvAltura")).toFixed(1)} cm²)` : "(desativada)"}</span>
+        <strong>${brl(custoImpressao)}</strong>
+      </div>
+      <div class="breakdown-row">
+        <span>Impressão UV Extra ${usaImpExtra ? `(${(num("uvExtraLargura")*num("uvExtraAltura")).toFixed(1)} cm²)` : "(desativada)"}</span>
+        <strong>${brl(custoImpressaoExtra)}</strong>
+      </div>
+      <div class="breakdown-row">
+        <span>Colagens (${qtdCol} pontos)</span>
+        <strong>${brl(custoColagem)}</strong>
+      </div>
+      <div class="breakdown-row">
+        <span>Dobras (${qtdDob})</span>
+        <strong>${brl(custoDobras)}</strong>
+   
